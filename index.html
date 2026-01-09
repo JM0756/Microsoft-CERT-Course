@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Janav — Software Projects, Skills & Contact</title>
+        <meta name="description" content="Portfolio of Janav — showcases software projects, technical skills (HTML, CSS, JavaScript, Python), and a contact form to get in touch." />
+        <link rel="stylesheet" href="styles.css" />
+    </head>
+    <body>
+        <!-- Added skip link for keyboard users -->
+        <a class="skip-link" href="#maincontent">Skip to content</a>
+
+        <header id ="home">
+            <h1>My Portfolio</h1>
+            <p>I'm a Computer Science student that loves building web apps and tools. Explore my projects and skills below, or use the contact form to reach out.</p>
+            <nav role="navigation" aria-label="Main Navigation">
+                <div class="hamburger" onclick="toggleMenu()">☰</div>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <!-- Wrap main content with <main> and id for skip link target -->
+        <main id="maincontent">
+            <article>
+                <section id="projects" role="region" aria-labelledby="projects-heading">
+                    <h2 id="projects-heading">Projects</h2>
+                    <div class="project-filters">
+                        <button onclick="filterProjects('all')">All</button>
+                        <button onclick="filterProjects('web')">Web Apps</button>
+                        <button onclick="filterProjects('python')">Python Projects</button>
+                        <button onclick="filterProjects('game')">Game Projects</button>
+                    </div>
+                    <div class="project-grid">
+                        <div class="project-card" data-category="web">
+                            <h3>Project A</h3>
+                            <img src = "project1.jpg" alt="Screenshot of Project A" class="project-img"/>
+                            <p>A web application built with HTML, CSS, and JavaScript.</p>
+                        </div>
+                        <div class="project-card" data-category="python">
+                            <h3>Project B</h3>
+                            <img src = "image01.jpg" alt="Screenshot of Project B" class="project-img"/>
+                            <p>A Python tool for data analysis.</p>
+                        </div>
+                        <div class="project-card" data-category="game">
+                            <h3>Project C</h3>
+                            <img src = "image01.jpg" alt="Screenshot of Project C" class="project-img"/>
+                            <p>A simple game developed using Pygame.</p>
+                        </div>
+                        <div class="project-card" data-category="web">
+                            <h3>Project D</h3>
+                            <img src = "image01.jpg" alt="Screenshot of Project D" class="project-img"/>
+                            <p>A responsive portfolio website.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="about" role="region" aria-labelledby="about-heading">
+                    <h2 id="about-heading">About</h2>
+                    <p>Hi I am Janav and I love to code new things! I am pursuing a B.S. in Computer Science currently and expect to graduate in 2029.</p>
+                </section>
+
+                <section id="skills" role="region" aria-labelledby="skills-heading">
+                    <h2 id="skills-heading">Skills</h2>
+                    <ul>
+                        <li>HTML</li>
+                        <li>CSS</li>
+                        <li>JavaScript</li>
+                        <li>Python</li>
+                    </ul>
+                </section>
+
+                <!-- Contact section: moved form into semantic section -->
+                <section id="contact" role="region" aria-labelledby="contact-heading">
+                    <h2 id="contact-heading">Contact</h2>
+                    <form id="contact-form">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" required aria-required="true" />
+                        <small class="error-message" id="name-error"></small>
+                        <br />
+
+                        <label for="email">Email:</label>
+                        <input type="email" id="email" name="email" required aria-required="true" />
+                        <small class="error-message" id="email-error"></small>
+                        <br />
+
+                        <label for="message">Message:</label>
+                        <textarea id="message" name="message" rows="5" required aria-required="true"></textarea>
+                        <small class="error-message" id="message-error"></small>
+                        <br />
+
+                        <button type="submit">Submit</button>
+                        <p id="form-success" class="success-message"></p>
+                    </form>
+                </section>
+            </article>
+        </main>
+        <div id="lightbox" class="lightbox">
+            <span class="close" onclick="closeLightbox()">&times;</span>
+            <img id="lightbox-img" class="lightbox-content" alt="">
+        </div>
+
+        <footer>
+            <p>&copy; 2024 Sample Page. All rights reserved.</p>
+        </footer>
+        <script src="script.js"></script>
+    </body>
+</html>
